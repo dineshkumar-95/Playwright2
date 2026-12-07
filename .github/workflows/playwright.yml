@@ -1,0 +1,91 @@
+name: Playwright tests
+
+on: 
+  pull_request: 
+    branches: [main,develop]
+  push: 
+    branches: [main, develop]
+  workflow_dispatch: 
+    inputs:
+      browserName:
+        description: choose browser name
+        type: choice
+        required: true
+        options:
+          - chromium
+          - firefox
+          - both
+        default: chromium
+      environment:
+        description: Target test environment
+        type: choice
+        required: true
+        options:
+          - predev30
+          - predev32
+        default: predev30
+  schedule:
+    - cron: 0 2 * * *
+  repository_dispatch: 
+    types:
+      - run-playwright-tests
+jobs:
+  TriggerAutomation:
+    name: trigger-playwright-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout repository 
+        run: actions/checkout@v4
+ 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Install browsers
+        run: npx playwright install --with-deps chrome firefox
+      
+      - name: Print target dev branch
+        run: echo "dev branch:${{github.event.client_payload.branch}}"
+      
+      - name: run tests
+        run: >
+          npx playwright test ${{inputs.browserName=='chromium' && '--project=chromium' ||
+          inputs.browserName=='firefox' && '--project=firefox' ||
+          '--project=chromium --project=firefox'
+          }}
+        env:
+          TEST_ENV: ${{inputs.environment || 'predev30'}}
+          CHRISLIBHI_TEST_APP_URL: ${{secrets.CHRISLIBHI_TEST_APP_URL}}
+          CHRISLIBHI_TEST_SITE_URL: ${{secrets.CHRISLIBHI_TEST_SITE_URL}}
+          CHRISLIBHI_TEST_API_BASE_URL: ${{secrets.CHRISLIBHI_TEST_API_BASE_URL}}
+          CHRISLIBHI_TEST_USERNAME: ${{secrets.CHRISLIBHI_TEST_USERNAME}}
+          CHRISLIBHI_TEST_PASSWORD: ${{secrets.CHRISLIBHI_TEST_PASSWORD}}
+          CHRISLIBHI_TEST_API_KEY: ${{secrets.CHRISLIBHI_TEST_API_KEY}}
+
+      - name: Upload html report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: html-report
+          path: html-report/
+          retention-days: 14
+        
+      - name: upload allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: allure-results/
+          retention-days: 14
+        
+          
+    
+      
+      

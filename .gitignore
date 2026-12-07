@@ -1,0 +1,13 @@
+node_modules/
+dist/
+playwright-report/
+allure-results/
+allure-report/
+html-report/
+test-results/
+logs/
+.env
+playwright/.auth/
+screenshots/
+videos/
+*.DS_Store
