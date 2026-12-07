@@ -41,7 +41,7 @@ export default defineConfig<{}, WorkerFixture>({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
     viewport: { width: 1920, height: 1080 },
-    headless: false,
+    headless: true,
     screenshot: 'only-on-failure',
     // actionTimeout: 10000,
     // navigationTimeout:10000,
