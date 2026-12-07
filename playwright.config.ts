@@ -50,7 +50,7 @@ export default defineConfig<{}, WorkerFixture>({
     // accessToken: process.env.ACCESS_TOKEN || 'accessToken',
   },
 
-  /* Configure projects for major browsers */
+  /* Configure projects for major browsers -*/
   projects: [
     {
       name: 'chromium',
