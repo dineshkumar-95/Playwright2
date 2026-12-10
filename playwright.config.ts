@@ -9,6 +9,28 @@ import dotenv from 'dotenv';
 import path from 'path';
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
+//Using Record
+type environmentList = "QA" | "Dev" | "Staging";
+const environmentRecord: Record<environmentList, string> = {
+  QA: "chrislibhi-test-QA",
+  Dev: "chrislibhi-test-Dev",
+  Staging: "chrislibhi-test-Staging"
+}
+//Without type
+// const environmentRecord2: Record<string, string> = {
+//   'QA': "chrislibhi-test-QA",
+//   'Dev': "chrislibhi-test-Dev",
+//   'Staging': "chrislibhi-test-Staging"
+// }
+
+//Using Enum
+
+enum environmentEnum {
+  QA = "chrislibhi-test-QA",
+  Dev = "chrislibhi-test-Dev",
+  Staging = "chrislibhi-test-Staging"
+}
+
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -45,7 +67,8 @@ export default defineConfig<{}, WorkerFixture>({
     screenshot: 'only-on-failure',
     // actionTimeout: 10000,
     // navigationTimeout:10000,
-    testEnv: process.env.TEST_ENV || 'chrislibhi-test-2',
+    testEnv: process.env.TEST_ENV || environmentRecord.QA,
+    // testEnv: process.env.TEST_ENV || environmentEnum.QA,
     // envBaseURL: process.env.ENV_BASE_URL || 'envBaseURL',
     // accessToken: process.env.ACCESS_TOKEN || 'accessToken',
   },
