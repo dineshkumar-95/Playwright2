@@ -15,5 +15,8 @@ console.log('*************** test1 - scenario1 - Execution Started ************'
     await pageRegistry.siteSelectPage().waitForSiteSelectPageLoad();
     await pageRegistry.siteSelectPage().clickTestSiteBtn();
     await pageRegistry.homePage().waitForHomePageLoad();
+
+    const frame = authPage.frameLocator('#loginFrame');
+
 console.log('*************** test1 - scenario1 - Execution Finished ************');
 })
